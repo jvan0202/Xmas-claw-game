@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: xmas-claw-game
+    runtime: node
+    plan: free
+    region: virginia
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: xmas-claw-db
+          property: connectionString
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: PLAYER_1
+        sync: false
+      - key: PLAYER_2
+        sync: false
+      - key: PLAYER_3
+        sync: false
+databases:
+  - name: xmas-claw-db
+    plan: free
+    region: virginia
+    ipAllowList: []
